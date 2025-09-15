@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匠の道 - 伝統工芸との新しい出会い</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c1810 0%, #8b4513 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f4a261;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e76f51" width="1200" height="600"/><rect fill="%23f4a261" opacity="0.5" x="100" y="50" width="300" height="200" rx="10"/><rect fill="%23e9c46a" opacity="0.7" x="500" y="100" width="200" height="300" rx="15"/><rect fill="%23264653" opacity="0.6" x="800" y="80" width="250" height="150" rx="20"/></svg>');
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #e76f51, #f4a261);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .features {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .products {
+            padding: 5rem 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #e76f51, #f4a261);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-artisan {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e76f51;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c1810;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .chat-section {
+            background: #e9ecef;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background: #e3f2fd;
+            text-align: right;
+        }
+
+        .artisan-message {
+            background: #f3e5f5;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .customization {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .customization-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .option-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .footer {
+            background: #2c1810;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .features-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">匠の道</div>
+            <ul class="nav-links">
+                <li><a href="#home">ホーム</a></li>
+                <li><a href="#products">商品</a></li>
+                <li><a href="#artisans">職人</a></li>
+                <li><a href="#experience">体験</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>伝統と革新の融合</h1>
+            <p>職人の想いと技術を直接感じられる、新しい伝統工芸との出会いをお届けします</p>
+            <a href="#products" class="btn">作品を探す</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">特別な体験</h2>
+            <p class="section-subtitle">従来のECサイトでは味わえない、職人との直接つながりと深い文化体験を提供します</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>職人との直接対話</h3>
+                    <p>作品について、制作過程について、職人に直接質問できます。一対一のコミュニケーションで深い理解を得られます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📹</div>
+                    <h3>制作過程の可視化</h3>
+                    <p>VRと動画で職人の技術を間近で体験。制作の瞬間瞬間を記録し、完成までの道のりを追体験できます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚒️</div>
+                    <h3>カスタムオーダー</h3>
+                    <p>あなただけの特別な作品を職人と一緒に作り上げます。色、サイズ、デザインまで細かくご相談いただけます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">注目の作品</h2>
+            <p class="section-subtitle">職人が心を込めて作り上げた、選りすぐりの伝統工芸品をご紹介します</p>
+            
+            <div class="product-grid">
+                <div class="product-card" onclick="openModal('product1')">
+                    <div class="product-image">
+                        <span class="live-badge">制作中</span>
+                        🏺
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">備前焼 茶碗</div>
+                        <div class="product-artisan">職人: 田中 一郎</div>
+                        <div class="product-price">¥45,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="openModal('product2')">
+                    <div class="product-image">🗾</div>
+                    <div class="product-info">
+                        <div class="product-title">江戸切子 グラス</div>
+                        <div class="product-artisan">職人: 佐藤 美和</div>
+                        <div class="product-price">¥28,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="openModal('product3')">
+                    <div class="product-image">
+                        <span class="live-badge">ライブ配信中</span>
+                        🎋
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">竹細工 花籠</div>
+                        <div class="product-artisan">職人: 高橋 健太</div>
+                        <div class="product-price">¥35,000</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="openModal('product4')">
+                    <div class="product-image">👘</div>
+                    <div class="product-info">
+                        <div class="product-title">西陣織 帯</div>
+                        <div class="product-artisan">職人: 山田 花子</div>
+                        <div class="product-price">¥180,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 匠の道 - 伝統工芸との新しい出会い</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = {
+            product1: {
+                title: "備前焼 茶碗",
+                artisan: "田中 一郎",
+                price: "¥45,000",
+                description: "700年の伝統を持つ備前焼の茶碗です。釉薬を使わず、土と炎だけで生まれる自然な美しさが特徴です。",
+                status: "制作中",
+                messages: [
+                    {type: 'artisan', text: 'こんにちは！この茶碗について何かご質問はありますか？'},
+                    {type: 'user', text: '制作にはどのくらいの時間がかかりますか？'},
+                    {type: 'artisan', text: '成形から焼成まで約3週間です。現在乾燥段階で、来週窯入れ予定です。'}
+                ]
+            },
+            product2: {
+                title: "江戸切子 グラス",
+                artisan: "佐藤 美和",
+                price: "¥28,000",
+                description: "江戸時代から続く伝統技法で一つ一つ手作りされた切子グラスです。光の屈折が美しい逸品です。",
+                status: "完成",
+                messages: [
+                    {type: 'artisan', text: 'この切子の模様は「麻の葉」と呼ばれる伝統的なデザインです。'},
+                    {type: 'user', text: 'とても美しいですね。他の色もありますか？'},
+                    {type: 'artisan', text: 'はい、青と紫もご用意できます。お好みに合わせてお作りします。'}
+                ]
+            },
+            product3: {
+                title: "竹細工 花籠",
+                artisan: "高橋 健太",
+                price: "¥35,000",
+                description: "国産竹を使用した手作りの花籠です。シンプルながらも洗練されたデザインが空間を美しく演出します。",
+                status: "ライブ配信中",
+                messages: [
+                    {type: 'artisan', text: '現在制作中です！ライブ配信もご覧いただけます。'},
+                    {type: 'user', text: 'どのような竹を使用していますか？'},
+                    {type: 'artisan', text: '地元の真竹を使用しています。3年以上乾燥させた良質な竹です。'}
+                ]
+            },
+            product4: {
+                title: "西陣織 帯",
+                artisan: "山田 花子",
+                price: "¥180,000",
+                description: "京都西陣で織り上げられた正絹の袋帯です。伝統的な文様と現代的な色使いが調和した美しい帯です。",
+                status: "完成",
+                messages: [
+                    {type: 'artisan', text: 'この帯は約2ヶ月かけて織り上げました。正式な席にもお使いいただけます。'},
+                    {type: 'user', text: 'どのような着物に合わせるのが良いでしょうか？'},
+                    {type: 'artisan', text: '無地や小紋の着物によく合います。色無地の着物に合わせると特に美しく映えます。'}
+                ]
+            }
+        };
+
+        function openModal(productId) {
+            const product = products[productId];
+            const modal = document.getElementById('productModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <h2>${product.title}</h2>
+                <p><strong>職人:</strong> ${product.artisan}</p>
+                <p><strong>価格:</strong> ${product.price}</p>
+                <p><strong>状態:</strong> ${product.status}</p>
+                <p>${product.description}</p>
+                
+                <div class="chat-section">
+                    <h3>職人との対話</h3>
+                    <div class="chat-messages" id="chatMessages">
+                        ${product.messages.map(msg => 
+                            `<div class="message ${msg.type}-message">${msg.text}</div>`
+                        ).join('')}
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="職人に質問してみましょう...">
+                        <button class="btn" onclick="sendMessage('${productId}')">送信</button>
+                    </div>
+                </div>
+                
+                <div class="customization">
+                    <h3>カスタマイズオプション</h3>
+                    <div class="customization-options">
+                        <div class="option-group">
+                            <label>サイズ</label>
+                            <select>
+                                <option>標準</option>
+                                <option>小さめ</option>
+                                <option>大きめ</option>
+                                <option>特注サイズ</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>色合い</label>
+                            <select>
+                                <option>標準</option>
+                                <option>濃いめ</option>
+                                <option>淡いめ</option>
+                                <option>カスタム</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>仕上げ</label>
+                            <select>
+                                <option>標準仕上げ</option>
+                                <option>光沢仕上げ</option>
+                                <option>マット仕上げ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn" style="margin-top: 1rem;">カスタムオーダーで注文</button>
+                </div>
+                
+                <button class="btn" style="margin-top: 2rem; width: 100%;">カートに追加</button>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        function sendMessage(productId) {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML += `<div class="message user-message">${message}</div>`;
+                input.value = '';
+                
+                // Simulate artisan response
+                setTimeout(() => {
+                    const responses = [
+                        'ありがとうございます！詳しくお答えしますね。',
+                        'とても良い質問ですね。そちらについて説明させていただきます。',
+                        'お興味を持っていただき嬉しいです！',
+                        'その点については、伝統的な技法で対応しています。'
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    chatMessages.innerHTML += `<div class="message artisan-message">${randomResponse}</div>`;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
